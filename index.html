@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPS Permission Test</title>
+</head>
+<body>
+<h2>Pengujian Izin GPS</h2>
+<p>Halaman ini menguji izin lokasi browser.
+Koordinat hanya ditampilkan di perangkat ini.</p>
+
+<button onclick="testGPS()">Uji GPS</button>
+<pre id="result"></pre>
+
+<script>
+function testGPS() {
+  const output = document.getElementById("result");
+
+  if (!navigator.geolocation) {
+    output.textContent = "GPS tidak didukung browser.";
+    return;
+  }
+
+  output.textContent = "Meminta izin lokasi...";
+
+  navigator.geolocation.getCurrentPosition(
+    p => {
+      output.textContent =
+        "Latitude: " + p.coords.latitude +
+        "\nLongitude: " + p.coords.longitude +
+        "\nAccuracy: " + p.coords.accuracy + " meter";
+    },
+    e => output.textContent = "Gagal: " + e.message
+  );
+}
+</script>
+</body>
+</html>
